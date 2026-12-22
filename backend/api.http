@@ -1,0 +1,17 @@
+### HR Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "hr@worktrack.test",
+  "password": "WorkTrack@123"
+}
+
+### Get authenticated user profile
+GET http://localhost:3000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJIUiIsImlhdCI6MTc5Nzk1NzA3MywiZXhwIjoxNzk4MDQzNDczfQ.MV7oaNOnOx9FCiZlhXCO90DEamRAewEmmC-1J_CgMkY
+
+### HR-only endpoint
+GET http://localhost:3000/api/auth/hr-only
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJIUiIsImlhdCI6MTc5Nzk1NzQzMCwiZXhwIjoxNzk4MDQzODMwfQ.RKpsCku0ugZ-ZcUYKjSRG0eJA1Q29pQwf2G2o13rdqw
+
