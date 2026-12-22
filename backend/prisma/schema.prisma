@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  HR
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique @db.VarChar(191)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         UserRole @default(EMPLOYEE)
+
+  employeeId   Int?      @unique @map("employee_id")
+  employee     Employee? @relation(fields: [employeeId], references: [id])
+
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Employee {
+  id           Int            @id @default(autoincrement())
+  employeeCode String         @unique @map("employee_code") @db.VarChar(50)
+  firstName    String         @map("first_name") @db.VarChar(100)
+  lastName     String         @map("last_name") @db.VarChar(100)
+  department   String         @db.VarChar(100)
+  position     String         @db.VarChar(100)
+  phone        String?        @db.VarChar(30)
+  status       EmployeeStatus @default(ACTIVE)
+
+  user         User?
+  attendances  Attendance[]
+
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("employees")
+}
+
+model Attendance {
+  id              Int      @id @default(autoincrement())
+  employeeId      Int      @map("employee_id")
+  attendanceDate  DateTime @map("attendance_date") @db.Date
+  clockInAt       DateTime @map("clock_in_at")
+  clockInPhotoUrl String   @map("clock_in_photo_url") @db.VarChar(500)
+  clockOutAt      DateTime? @map("clock_out_at")
+
+  employee        Employee @relation(fields: [employeeId], references: [id])
+
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@unique([employeeId, attendanceDate])
+  @@index([attendanceDate])
+  @@map("attendances")
+}
