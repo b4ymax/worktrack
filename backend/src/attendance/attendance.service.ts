@@ -143,7 +143,7 @@ export class AttendanceService {
       attendanceDate = parsedDate;
     }
 
-    return this.prisma.attendance.findMany({
+    const attendances = await this.prisma.attendance.findMany({
       where: {
         ...(attendanceDate && { attendanceDate }),
         ...(search && {
@@ -161,6 +161,16 @@ export class AttendanceService {
       },
       orderBy: [{ attendanceDate: 'desc' }, { clockInAt: 'desc' }],
     });
+
+    return attendances.map((attendance) => ({
+      ...attendance,
+      workingMinutes: attendance.clockOutAt
+        ? Math.floor(
+            (attendance.clockOutAt.getTime() - attendance.clockInAt.getTime()) /
+              60000,
+          )
+        : null,
+    }));
   }
 
   async findOne(id: number) {
@@ -175,6 +185,14 @@ export class AttendanceService {
       throw new NotFoundException('Attendance record not found');
     }
 
-    return attendance;
+    return {
+      ...attendance,
+      workingMinutes: attendance.clockOutAt
+        ? Math.floor(
+            (attendance.clockOutAt.getTime() - attendance.clockInAt.getTime()) /
+              60000,
+          )
+        : null,
+    };
   }
 }
