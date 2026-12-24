@@ -84,4 +84,27 @@ export class EmployeesService {
       return updatedEmployee;
     });
   }
+
+  async delete(id: number) {
+    const employee = await this.prisma.employee.findUnique({
+      where: { id },
+      include: { user: true },
+    });
+
+    if (!employee) {
+      throw new NotFoundException('Employee not found');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      if (employee.user) {
+        await tx.user.delete({
+          where: { id: employee.user.id },
+        });
+      }
+
+      return tx.employee.delete({
+        where: { id },
+      });
+    });
+  }
 }
