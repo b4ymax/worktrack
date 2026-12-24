@@ -1,10 +1,14 @@
 import {
   BadRequestException,
   Controller,
+  Get,
   Post,
+  Query,
   UseGuards,
   UseInterceptors,
   UploadedFile,
+  ParseIntPipe,
+  Param,
 } from '@nestjs/common';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
@@ -44,6 +48,18 @@ const attendancePhotoUploadOptions: MulterOptions = {
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class AttendanceController {
   constructor(private readonly attendanceService: AttendanceService) {}
+
+  @Get()
+  @Roles(UserRole.HR)
+  findAll(@Query('date') date?: string, @Query('search') search?: string) {
+    return this.attendanceService.findAll(date, search);
+  }
+
+  @Get(':id')
+  @Roles(UserRole.HR)
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.attendanceService.findOne(id);
+  }
 
   @Post('clock-in')
   @Roles(UserRole.EMPLOYEE)

@@ -1,7 +1,9 @@
 import {
+  BadRequestException,
   ConflictException,
   ForbiddenException,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { EmployeeStatus } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -123,5 +125,56 @@ export class AttendanceService {
         clockOutPhotoUrl: photoUrl,
       },
     });
+  }
+
+  async findAll(date?: string, search?: string) {
+    let attendanceDate: Date | undefined;
+
+    if (date) {
+      const parsedDate = new Date(`${date}T00:00:00.000Z`);
+
+      if (
+        Number.isNaN(parsedDate.getTime()) ||
+        parsedDate.toISOString().slice(0, 10) !== date
+      ) {
+        throw new BadRequestException('Invalid date format. Use YYYY-MM-DD');
+      }
+
+      attendanceDate = parsedDate;
+    }
+
+    return this.prisma.attendance.findMany({
+      where: {
+        ...(attendanceDate && { attendanceDate }),
+        ...(search && {
+          employee: {
+            OR: [
+              { employeeCode: { contains: search } },
+              { firstName: { contains: search } },
+              { lastName: { contains: search } },
+            ],
+          },
+        }),
+      },
+      include: {
+        employee: true,
+      },
+      orderBy: [{ attendanceDate: 'desc' }, { clockInAt: 'desc' }],
+    });
+  }
+
+  async findOne(id: number) {
+    const attendance = await this.prisma.attendance.findUnique({
+      where: { id },
+      include: {
+        employee: true,
+      },
+    });
+
+    if (!attendance) {
+      throw new NotFoundException('Attendance record not found');
+    }
+
+    return attendance;
   }
 }
