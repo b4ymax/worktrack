@@ -1,0 +1,63 @@
+import {
+  BadRequestException,
+  Controller,
+  Post,
+  UseGuards,
+  UseInterceptors,
+  UploadedFile,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { extname } from 'path';
+import { AttendanceService } from './attendance.service.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard/roles.guard.js';
+import { Roles } from '../auth/decorators/roles/roles.decorator.js';
+import { CurrentUser } from '../auth/decorators/current-user/current-user.decorator.js';
+import type { AuthenticatedUser } from '../auth/decorators/current-user/current-user.decorator.js';
+import { UserRole } from '../generated/prisma/enums.js';
+
+@Controller('attendance')
+@UseGuards(JwtAuthGuard, RolesGuard)
+export class AttendanceController {
+  constructor(private readonly attendanceService: AttendanceService) {}
+
+  @Post('clock-in')
+  @Roles(UserRole.EMPLOYEE)
+  @UseInterceptors(
+    FileInterceptor('photo', {
+      storage: diskStorage({
+        destination: './uploads/attendance',
+        filename: (_request, file, callback) => {
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+
+          callback(null, `${uniqueSuffix}${extname(file.originalname)}`);
+        },
+      }),
+      limits: {
+        fileSize: 5 * 1024 * 1024,
+      },
+      fileFilter: (_request, file, callback) => {
+        if (!file.mimetype.startsWith('image/')) {
+          return callback(new Error('Only image files are allowed'), false);
+        }
+
+        callback(null, true);
+      },
+    }),
+  )
+  clockIn(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Attendance photo is required');
+    }
+
+    return this.attendanceService.clockIn(
+      user.userId,
+      `/uploads/attendance/${file.filename}`,
+    );
+  }
+}
