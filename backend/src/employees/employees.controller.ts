@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -13,6 +14,7 @@ import { RolesGuard } from '../auth/guards/roles.guard/roles.guard.js';
 import { Roles } from '../auth/decorators/roles/roles.decorator.js';
 import { UserRole } from '../generated/prisma/enums.js';
 import { CreateEmployeeDto } from './dto/create-employee.dto/create-employee.dto.js';
+import {UpdateEmployeeDto} from "./dto/update-employee.dto/update-employee.dto.js";
 
 @Controller('employees')
 export class EmployeesController {
@@ -37,5 +39,15 @@ export class EmployeesController {
   @Roles(UserRole.HR)
   create(@Body() createEmployeeDto: CreateEmployeeDto) {
     return this.employeesService.create(createEmployeeDto);
+  }
+
+  @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.HR)
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateEmployeeDto: UpdateEmployeeDto,
+  ) {
+    return this.employeesService.update(id, updateEmployeeDto);
   }
 }
