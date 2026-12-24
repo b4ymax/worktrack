@@ -6,7 +6,6 @@ import {
   UseInterceptors,
   UploadedFile,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { AttendanceService } from './attendance.service.js';
@@ -16,6 +15,30 @@ import { Roles } from '../auth/decorators/roles/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user/current-user.decorator.js';
 import type { AuthenticatedUser } from '../auth/decorators/current-user/current-user.decorator.js';
 import { UserRole } from '../generated/prisma/enums.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface.js';
+
+//TypeScript cannot automatically determine the types of these parameters
+const attendancePhotoUploadOptions: MulterOptions = {
+  storage: diskStorage({
+    destination: './uploads/attendance',
+    filename: (_request, file, callback) => {
+      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+
+      callback(null, `${uniqueSuffix}${extname(file.originalname)}`);
+    },
+  }),
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+  fileFilter: (_request, file, callback) => {
+    if (!file.mimetype.startsWith('image/')) {
+      return callback(new Error('Only image files are allowed'), false);
+    }
+
+    callback(null, true);
+  },
+};
 
 @Controller('attendance')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -24,29 +47,7 @@ export class AttendanceController {
 
   @Post('clock-in')
   @Roles(UserRole.EMPLOYEE)
-  @UseInterceptors(
-    FileInterceptor('photo', {
-      storage: diskStorage({
-        destination: './uploads/attendance',
-        filename: (_request, file, callback) => {
-          const uniqueSuffix =
-            Date.now() + '-' + Math.round(Math.random() * 1e9);
-
-          callback(null, `${uniqueSuffix}${extname(file.originalname)}`);
-        },
-      }),
-      limits: {
-        fileSize: 5 * 1024 * 1024,
-      },
-      fileFilter: (_request, file, callback) => {
-        if (!file.mimetype.startsWith('image/')) {
-          return callback(new Error('Only image files are allowed'), false);
-        }
-
-        callback(null, true);
-      },
-    }),
-  )
+  @UseInterceptors(FileInterceptor('photo', attendancePhotoUploadOptions))
   clockIn(
     @CurrentUser() user: AuthenticatedUser,
     @UploadedFile() file: Express.Multer.File,
@@ -56,6 +57,23 @@ export class AttendanceController {
     }
 
     return this.attendanceService.clockIn(
+      user.userId,
+      `/uploads/attendance/${file.filename}`,
+    );
+  }
+
+  @Post('clock-out')
+  @Roles(UserRole.EMPLOYEE)
+  @UseInterceptors(FileInterceptor('photo', attendancePhotoUploadOptions))
+  clockOut(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Attendance photo is required');
+    }
+
+    return this.attendanceService.clockOut(
       user.userId,
       `/uploads/attendance/${file.filename}`,
     );

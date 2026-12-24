@@ -58,6 +58,7 @@ model Attendance {
   clockInAt       DateTime @map("clock_in_at")
   clockInPhotoUrl String   @map("clock_in_photo_url") @db.VarChar(500)
   clockOutAt      DateTime? @map("clock_out_at")
+  clockOutPhotoUrl String? @map("clock_out_photo_url") @db.VarChar(500)
 
   employee        Employee @relation(fields: [employeeId], references: [id])
 

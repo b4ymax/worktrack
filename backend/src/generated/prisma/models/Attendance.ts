@@ -43,6 +43,7 @@ export type AttendanceMinAggregateOutputType = {
   clockInAt: Date | null
   clockInPhotoUrl: string | null
   clockOutAt: Date | null
+  clockOutPhotoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +55,7 @@ export type AttendanceMaxAggregateOutputType = {
   clockInAt: Date | null
   clockInPhotoUrl: string | null
   clockOutAt: Date | null
+  clockOutPhotoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +67,7 @@ export type AttendanceCountAggregateOutputType = {
   clockInAt: number
   clockInPhotoUrl: number
   clockOutAt: number
+  clockOutPhotoUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,6 +91,7 @@ export type AttendanceMinAggregateInputType = {
   clockInAt?: true
   clockInPhotoUrl?: true
   clockOutAt?: true
+  clockOutPhotoUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -99,6 +103,7 @@ export type AttendanceMaxAggregateInputType = {
   clockInAt?: true
   clockInPhotoUrl?: true
   clockOutAt?: true
+  clockOutPhotoUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +115,7 @@ export type AttendanceCountAggregateInputType = {
   clockInAt?: true
   clockInPhotoUrl?: true
   clockOutAt?: true
+  clockOutPhotoUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -208,6 +214,7 @@ export type AttendanceGroupByOutputType = {
   clockInAt: Date
   clockInPhotoUrl: string
   clockOutAt: Date | null
+  clockOutPhotoUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: AttendanceCountAggregateOutputType | null
@@ -242,6 +249,7 @@ export type AttendanceWhereInput = {
   clockInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   clockInPhotoUrl?: Prisma.StringFilter<"Attendance"> | string
   clockOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  clockOutPhotoUrl?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
@@ -254,6 +262,7 @@ export type AttendanceOrderByWithRelationInput = {
   clockInAt?: Prisma.SortOrder
   clockInPhotoUrl?: Prisma.SortOrder
   clockOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  clockOutPhotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   employee?: Prisma.EmployeeOrderByWithRelationInput
@@ -271,6 +280,7 @@ export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   clockInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   clockInPhotoUrl?: Prisma.StringFilter<"Attendance"> | string
   clockOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  clockOutPhotoUrl?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
@@ -283,6 +293,7 @@ export type AttendanceOrderByWithAggregationInput = {
   clockInAt?: Prisma.SortOrder
   clockInPhotoUrl?: Prisma.SortOrder
   clockOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  clockOutPhotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AttendanceCountOrderByAggregateInput
@@ -302,6 +313,7 @@ export type AttendanceScalarWhereWithAggregatesInput = {
   clockInAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   clockInPhotoUrl?: Prisma.StringWithAggregatesFilter<"Attendance"> | string
   clockOutAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
+  clockOutPhotoUrl?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
 }
@@ -311,6 +323,7 @@ export type AttendanceCreateInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   employee: Prisma.EmployeeCreateNestedOneWithoutAttendancesInput
@@ -323,6 +336,7 @@ export type AttendanceUncheckedCreateInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -332,6 +346,7 @@ export type AttendanceUpdateInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employee?: Prisma.EmployeeUpdateOneRequiredWithoutAttendancesNestedInput
@@ -344,6 +359,7 @@ export type AttendanceUncheckedUpdateInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -355,6 +371,7 @@ export type AttendanceCreateManyInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -364,6 +381,7 @@ export type AttendanceUpdateManyMutationInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -375,6 +393,7 @@ export type AttendanceUncheckedUpdateManyInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -407,6 +426,7 @@ export type AttendanceCountOrderByAggregateInput = {
   clockInAt?: Prisma.SortOrder
   clockInPhotoUrl?: Prisma.SortOrder
   clockOutAt?: Prisma.SortOrder
+  clockOutPhotoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -423,6 +443,7 @@ export type AttendanceMaxOrderByAggregateInput = {
   clockInAt?: Prisma.SortOrder
   clockInPhotoUrl?: Prisma.SortOrder
   clockOutAt?: Prisma.SortOrder
+  clockOutPhotoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -434,6 +455,7 @@ export type AttendanceMinOrderByAggregateInput = {
   clockInAt?: Prisma.SortOrder
   clockInPhotoUrl?: Prisma.SortOrder
   clockOutAt?: Prisma.SortOrder
+  clockOutPhotoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -494,6 +516,7 @@ export type AttendanceCreateWithoutEmployeeInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -504,6 +527,7 @@ export type AttendanceUncheckedCreateWithoutEmployeeInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -544,6 +568,7 @@ export type AttendanceScalarWhereInput = {
   clockInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   clockInPhotoUrl?: Prisma.StringFilter<"Attendance"> | string
   clockOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
+  clockOutPhotoUrl?: Prisma.StringNullableFilter<"Attendance"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
 }
@@ -554,6 +579,7 @@ export type AttendanceCreateManyEmployeeInput = {
   clockInAt: Date | string
   clockInPhotoUrl: string
   clockOutAt?: Date | string | null
+  clockOutPhotoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -563,6 +589,7 @@ export type AttendanceUpdateWithoutEmployeeInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -573,6 +600,7 @@ export type AttendanceUncheckedUpdateWithoutEmployeeInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -583,6 +611,7 @@ export type AttendanceUncheckedUpdateManyWithoutEmployeeInput = {
   clockInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clockInPhotoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   clockOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  clockOutPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -596,6 +625,7 @@ export type AttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   clockInAt?: boolean
   clockInPhotoUrl?: boolean
   clockOutAt?: boolean
+  clockOutPhotoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
@@ -610,11 +640,12 @@ export type AttendanceSelectScalar = {
   clockInAt?: boolean
   clockInPhotoUrl?: boolean
   clockOutAt?: boolean
+  clockOutPhotoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "attendanceDate" | "clockInAt" | "clockInPhotoUrl" | "clockOutAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attendance"]>
+export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "attendanceDate" | "clockInAt" | "clockInPhotoUrl" | "clockOutAt" | "clockOutPhotoUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["attendance"]>
 export type AttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }
@@ -631,6 +662,7 @@ export type $AttendancePayload<ExtArgs extends runtime.Types.Extensions.Internal
     clockInAt: Date
     clockInPhotoUrl: string
     clockOutAt: Date | null
+    clockOutPhotoUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["attendance"]>
@@ -1009,6 +1041,7 @@ export interface AttendanceFieldRefs {
   readonly clockInAt: Prisma.FieldRef<"Attendance", 'DateTime'>
   readonly clockInPhotoUrl: Prisma.FieldRef<"Attendance", 'String'>
   readonly clockOutAt: Prisma.FieldRef<"Attendance", 'DateTime'>
+  readonly clockOutPhotoUrl: Prisma.FieldRef<"Attendance", 'String'>
   readonly createdAt: Prisma.FieldRef<"Attendance", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Attendance", 'DateTime'>
 }

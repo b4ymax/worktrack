@@ -65,4 +65,63 @@ export class AttendanceService {
       },
     });
   }
+
+  async clockOut(userId: number, photoUrl: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      include: { employee: true },
+    });
+
+    if (!user?.employee) {
+      throw new ForbiddenException(
+        'No employee profile is linked to this account',
+      );
+    }
+
+    if (user.employee.status !== EmployeeStatus.ACTIVE) {
+      throw new ForbiddenException('Employee account is inactive');
+    }
+
+    const now = new Date();
+
+    const dateParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(now);
+
+    const year = Number(dateParts.find((part) => part.type === 'year')!.value);
+    const month = Number(
+      dateParts.find((part) => part.type === 'month')!.value,
+    );
+    const day = Number(dateParts.find((part) => part.type === 'day')!.value);
+
+    const attendanceDate = new Date(Date.UTC(year, month - 1, day));
+
+    const attendance = await this.prisma.attendance.findUnique({
+      where: {
+        employeeId_attendanceDate: {
+          employeeId: user.employee.id,
+          attendanceDate,
+        },
+      },
+    });
+
+    if (!attendance) {
+      throw new ConflictException('You must clock in before clocking out');
+    }
+
+    if (attendance.clockOutAt) {
+      throw new ConflictException('You have already clocked out today');
+    }
+
+    return this.prisma.attendance.update({
+      where: { id: attendance.id },
+      data: {
+        clockOutAt: now,
+        clockOutPhotoUrl: photoUrl,
+      },
+    });
+  }
 }

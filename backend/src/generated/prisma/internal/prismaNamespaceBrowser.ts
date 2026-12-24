@@ -108,6 +108,7 @@ export const AttendanceScalarFieldEnum = {
   clockInAt: 'clockInAt',
   clockInPhotoUrl: 'clockInPhotoUrl',
   clockOutAt: 'clockOutAt',
+  clockOutPhotoUrl: 'clockOutPhotoUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -152,7 +153,8 @@ export type EmployeeOrderByRelevanceFieldEnum = (typeof EmployeeOrderByRelevance
 
 
 export const AttendanceOrderByRelevanceFieldEnum = {
-  clockInPhotoUrl: 'clockInPhotoUrl'
+  clockInPhotoUrl: 'clockInPhotoUrl',
+  clockOutPhotoUrl: 'clockOutPhotoUrl'
 } as const
 
 export type AttendanceOrderByRelevanceFieldEnum = (typeof AttendanceOrderByRelevanceFieldEnum)[keyof typeof AttendanceOrderByRelevanceFieldEnum]
