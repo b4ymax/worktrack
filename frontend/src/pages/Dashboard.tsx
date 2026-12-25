@@ -74,10 +74,6 @@ export default function Dashboard() {
         (employee) => employee.status === 'ACTIVE',
     ).length
 
-    const today = new Date().toLocaleDateString('en-CA', {
-        timeZone: 'Asia/Jakarta',
-    })
-
     const presentToday = todayAttendances.filter(
         (attendance) => attendance.clockInAt,
     ).length

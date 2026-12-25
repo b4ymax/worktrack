@@ -1,17 +1,107 @@
+
 ### HR Login
 POST http://localhost:3000/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "hr@worktrack.test",
-  "password": "WorkTrack@123"
+  "email": "{{hrEmail}}",
+  "password": "{{hrPassword}}"
 }
 
 ### Get authenticated user profile
 GET http://localhost:3000/api/auth/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJIUiIsImlhdCI6MTc5Nzk1NzA3MywiZXhwIjoxNzk4MDQzNDczfQ.MV7oaNOnOx9FCiZlhXCO90DEamRAewEmmC-1J_CgMkY
+Authorization: Bearer {{hrToken}}
 
 ### HR-only endpoint
 GET http://localhost:3000/api/auth/hr-only
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJIUiIsImlhdCI6MTc5Nzk1NzQzMCwiZXhwIjoxNzk4MDQzODMwfQ.RKpsCku0ugZ-ZcUYKjSRG0eJA1Q29pQwf2G2o13rdqw
+Authorization: Bearer {{hrToken}}
 
+### Get all employees
+GET http://localhost:3000/api/employees
+Authorization: Bearer {{hrToken}}
+
+### Create employee
+POST http://localhost:3000/api/employees
+Authorization: Bearer {{hrToken}}
+Content-Type: application/json
+
+{
+  "employeeCode": "EMP001",
+  "firstName": "John",
+  "lastName": "Doe",
+  "department": "Engineering",
+  "position": "Software Developer",
+  "phone": "081234567890",
+  "email": "{{employeeEmail}}",
+  "password": "{{employeePassword}}"
+}
+
+### View employee details
+GET http://localhost:3000/api/employees/1
+Authorization: Bearer {{hrToken}}
+
+### Update employee
+PATCH http://localhost:3000/api/employees/1
+Authorization: Bearer {{hrToken}}
+Content-Type: application/json
+
+{
+  "department": "Marketing"
+}
+
+### Delete employee
+DELETE http://localhost:3000/api/employees/1
+Authorization: Bearer {{hrToken}}
+
+### Employee login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{employeeEmail}}",
+  "password": "{{employeePassword}}"
+}
+
+### Employee clock in
+POST http://localhost:3000/api/attendance/clock-in
+Authorization: Bearer {{employeeToken}}
+Content-Type: multipart/form-data; boundary=WorkTrackBoundary
+
+--WorkTrackBoundary
+Content-Disposition: form-data; name="photo"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./uploads/attendance/test.jpg
+--WorkTrackBoundary--
+
+### Employee clock out
+POST http://localhost:3000/api/attendance/clock-out
+Authorization: Bearer {{employeeToken}}
+Content-Type: multipart/form-data; boundary=WorkTrackBoundary
+
+--WorkTrackBoundary
+Content-Disposition: form-data; name="photo"; filename="test.jpg"
+Content-Type: image/jpeg
+
+< ./uploads/attendance/test.jpg
+--WorkTrackBoundary--
+
+### HR - Get all attendance
+GET http://localhost:3000/api/attendance
+Authorization: Bearer {{hrToken}}
+
+### HR - Search attendance
+GET http://localhost:3000/api/attendance?search=John
+Authorization: Bearer {{hrToken}}
+
+### HR - Filter attendance by date
+GET http://localhost:3000/api/attendance?date=2026-12-24
+Authorization: Bearer {{hrToken}}
+
+### HR - View attendance detail
+GET http://localhost:3000/api/attendance/1
+Authorization: Bearer {{hrToken}}
+
+### Employee - View own attendance
+GET http://localhost:3000/api/attendance/my
+Authorization: Bearer {{employeeToken}}
