@@ -5,12 +5,13 @@ export async function apiRequest<T>(
     options: RequestInit = {},
 ): Promise<T> {
     const token = sessionStorage.getItem('accessToken')
+    const isFormData = options.body instanceof FormData
 
     const response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
         cache: 'no-store',
         headers: {
-            'Content-Type': 'application/json',
+            ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...options.headers,
         },

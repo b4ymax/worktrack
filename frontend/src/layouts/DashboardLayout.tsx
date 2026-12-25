@@ -7,7 +7,6 @@ interface DashboardLayoutProps {
 function DashboardLayout({ children }: DashboardLayoutProps) {
     return (
         <div className="flex min-h-screen bg-slate-100">
-            {/* Sidebar */}
             <aside className="hidden w-64 flex-col bg-slate-900 text-white md:flex">
                 <div className="border-b border-slate-700 px-6 py-6">
                     <h1 className="text-2xl font-bold">WorkTrack</h1>
@@ -32,7 +31,7 @@ function DashboardLayout({ children }: DashboardLayoutProps) {
                     </a>
 
                     <a
-                        href="#"
+                        href="/attendance"
                         className="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800"
                     >
                         Attendance
@@ -48,7 +47,6 @@ function DashboardLayout({ children }: DashboardLayoutProps) {
                 </div>
             </aside>
 
-            {/* Main Content */}
             <div className="flex min-w-0 flex-1 flex-col">
                 <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
                     <h2 className="text-lg font-semibold text-slate-800">

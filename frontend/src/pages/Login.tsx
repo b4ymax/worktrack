@@ -24,12 +24,13 @@ function Login() {
             })
 
             sessionStorage.setItem('accessToken', response.accessToken)
-            await apiRequest<{
-                userId: number
-                role: 'HR' | 'EMPLOYEE'
-            }>('/auth/me')
+            sessionStorage.setItem('userRole', response.user.role)
 
-            navigate('/dashboard')
+            if (response.user.role === 'HR') {
+                navigate('/dashboard')
+            } else {
+                navigate('/employee-dashboard')
+            }
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Login failed')
         } finally {

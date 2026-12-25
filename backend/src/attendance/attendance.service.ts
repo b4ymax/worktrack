@@ -173,6 +173,39 @@ export class AttendanceService {
     }));
   }
 
+  async findMyAttendance(userId: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      include: { employee: true },
+    });
+
+    if (!user?.employee) {
+      throw new ForbiddenException(
+        'No employee profile is linked to this account',
+      );
+    }
+
+    const attendances = await this.prisma.attendance.findMany({
+      where: {
+        employeeId: user.employee.id,
+      },
+      orderBy: {
+        attendanceDate: 'desc',
+      },
+    });
+
+    return attendances.map((attendance) => ({
+      ...attendance,
+      workingMinutes: attendance.clockOutAt
+        ? Math.floor(
+            (attendance.clockOutAt.getTime() -
+              attendance.clockInAt!.getTime()) /
+              60000,
+          )
+        : null,
+    }));
+  }
+
   async findOne(id: number) {
     const attendance = await this.prisma.attendance.findUnique({
       where: { id },

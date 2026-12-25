@@ -22,7 +22,6 @@ import { UserRole } from '../generated/prisma/enums.js';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface.js';
 
-//TypeScript cannot automatically determine the types of these parameters
 const attendancePhotoUploadOptions: MulterOptions = {
   storage: diskStorage({
     destination: './uploads/attendance',
@@ -53,6 +52,12 @@ export class AttendanceController {
   @Roles(UserRole.HR)
   findAll(@Query('date') date?: string, @Query('search') search?: string) {
     return this.attendanceService.findAll(date, search);
+  }
+
+  @Get('my')
+  @Roles(UserRole.EMPLOYEE)
+  findMyAttendance(@CurrentUser() user: AuthenticatedUser) {
+    return this.attendanceService.findMyAttendance(user.userId);
   }
 
   @Get(':id')
